@@ -1,266 +1,111 @@
-# UrjaNet – Intelligent Energy Management System for New India
+<div align="center">
 
-## Vision and Mission
-UrjaNet is a cloud-native, proactive Energy Management System designed to stabilize Indian microgrids impacted by distributed renewables and rapid electrification. The platform blends high-fidelity data simulation, streaming ingestion, diagnostics, predictive modeling, and immersive visualization to deliver:
+# UrjaNet
 
-- A **Living Energy Flow** dashboard that animates real-time power movement across assets.
-- A **Simplified Predictive Digital Twin** that projects near-term asset health and availability.
-- A **Dynamic Smart Alert Engine** that prescribes actionable remediation steps, not just warnings.
+**See where the power flows, spot what is about to fail, and know what to do next.**
 
-## High-Level Architecture
-- **Edge Simulator (Module 1):** Python-based data generator that replays and augments open-source datasets to emulate diverse asset behaviors, publishing JSON telemetry to MQTT every 2–5 seconds.
-- **Cloud Data Backbone (Module 2):** Docker-orchestrated services (Mosquitto, InfluxDB, PostgreSQL) with an ingestion microservice that subscribes to MQTT, validates payloads, and persists time-series and metadata.
-- **Diagnostics & Smart Alerts (Module 3):** Python service leveraging scikit-learn heuristics and rule-based resolvers to compute health indices (0–100%) and raise actionable alerts.
-- **Predictive Digital Twin (Module 4):** Lightweight forecasting engine performing linear projections on rolling windows to estimate metrics such as battery time-to-empty or charger utilization.
-- **Experience Layer (Module 5):** React + D3.js front-end delivering the animated energy flow, component heartbeats, alert center, and advisory panel consuming the backend APIs.
-- **RL Integration Placeholder:** Secure endpoint to accept optimal action recommendations from a future reinforcement learning service and relay them to the advisory UI.
+An energy management system for Indian microgrids with solar, batteries and EV chargers.
 
-## Reference Data Sources
-- **IoT Time-Series & Load Profiles:** [Residential Load Diagrams (Mendeley)](https://data.mendeley.com/datasets/y58jknpgs8/2), [Zenodo PV & Consumption](https://zenodo.org/records/6473455)
-- **Solar & Wind Generation:** [Kaggle Solar Power Generation](https://www.kaggle.com/datasets/anikannal/solar-power-generation-data), [Global Solar Atlas](https://en.wikipedia.org/wiki/Global_Solar_Atlas)
-- **EV Charging Sessions:** [Mendeley EV Charging Dataset](https://data.mendeley.com/datasets/msxs4vj48g/1)
-- **Policy & Resource Catalogues:** [MNRE Open Data](https://www.data.gov.in/catalogs/?ministry=Ministry%20of%20New%20and%20Renewable%20Energy)
+![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![React](https://img.shields.io/badge/React_18-D3.js-61DAFB?logo=react&logoColor=black)
+![MQTT](https://img.shields.io/badge/MQTT-Mosquitto-660066?logo=eclipsemosquitto&logoColor=white)
+![InfluxDB](https://img.shields.io/badge/InfluxDB-2.7-22ADF6?logo=influxdb&logoColor=white)
 
-See `docs/datasets.md` for detailed usage guidance, licensing notes, and asset-to-dataset mapping.
+![UrjaNet dashboard with energy flow, component health and alerts](docs/screenshots/dashboard.png)
 
-**Quick start:** configure the Kaggle CLI with an API token, then run `python scripts/download_datasets.py` to pull the sample solar dataset into `simulator/data/raw/`.
+*Dashboard with sample data.*
 
-## Proposed Repository Structure
-```
-UrjaNet/
-├── docker-compose.yml               # Orchestrates Mosquitto, InfluxDB, PostgreSQL, ingestion, API, diagnostics
-├── infra/
-│   ├── env/
-│   │   ├── influxdb.env             # Credentials & retention config
-│   │   ├── postgres.env             # Database credentials
-│   │   └── api.env                  # FastAPI environment variables
-│   ├── init/
-│   │   ├── postgres-init.sql        # Schema + seed asset metadata
-│   │   └── influxdb-init.sh         # Creates buckets, retention policies
-│   └── monitoring/
-│       └── grafana-dashboard.json   # Optional observability dashboard
-├── simulator/
-│   ├── data/
-│   │   ├── solar_generation.csv     # Open dataset excerpts for solar panels
-│   │   ├── battery_profile.csv      # Charge/discharge patterns
-│   │   └── ev_charger_sessions.csv  # EV charging datasets
-│   ├── notebooks/                   # Exploratory data understanding
-│   └── src/
-│       ├── main.py                  # Entry point orchestrating asset publishers
-│       ├── publisher.py             # MQTT wrapper & payload schema enforcement
-│       ├── dataset_loader.py        # Pandas-based dataset ingestion & interpolation
-│       ├── asset_profiles.py        # Asset config (ids, scaling factors, noise)
-│       └── utils/
-│           ├── scheduler.py         # Async scheduling for 2–5 second publishing
-│           └── transformers.py      # Feature engineering & unit conversions
-├── services/
-│   ├── ingestion/
-│   │   ├── app.py                   # MQTT subscriber, validation, InfluxDB writer
-│   │   ├── config.py                # Broker & database configuration helpers
-│   │   ├── models.py                # Pydantic payload models
-│   │   └── requirements.txt
-│   ├── diagnostics/
-│   │   ├── engine.py                # Health index computation & smart alert rules
-│   │   ├── resolvers.py             # Action recommendation strategies
-│   │   ├── forecast.py              # Linear projection utilities
-│   │   └── requirements.txt
-│   └── api/
-│       ├── main.py                  # FastAPI entry point
-│       ├── routers/
-│       │   ├── assets.py            # Real-time/historical data endpoints
-│       │   ├── alerts.py            # Smart alerts exposure
-│       │   ├── digital_twin.py      # Forecast APIs
-│       │   └── system.py            # RL recommendation endpoint & health ping
-│       ├── dependencies.py          # Shared DB clients & auth
-│       ├── schemas.py               # Pydantic response models
-│       ├── services/
-│       │   ├── influx_service.py    # Query helpers for measurements
-│       │   ├── postgres_service.py  # Asset metadata CRUD
-│       │   └── cache_service.py     # Optional Redis cache (future)
-│       └── requirements.txt
-├── frontend/
-│   ├── package.json
-│   ├── src/
-│   │   ├── index.tsx
-│   │   ├── App.tsx
-│   │   ├── components/
-│   │   │   ├── EnergyFlowDiagram.tsx
-│   │   │   ├── AssetHeartbeat.tsx
-│   │   │   ├── AlertsPanel.tsx
-│   │   │   └── AdvisoryPanel.tsx
-│   │   ├── hooks/
-│   │   │   └── useLiveData.ts
-│   │   ├── services/apiClient.ts    # Typed client for FastAPI endpoints
-│   │   └── styles/
-│   ├── public/
-│   │   └── index.html
-│   └── tsconfig.json
-├── docs/
-│   ├── architecture.md              # Deep-dive diagrams & sequence charts
-│   ├── api-contracts.md             # OpenAPI extracts and payload examples
-│   └── ops-playbook.md              # Deployment & incident runbooks
-├── scripts/
-│   ├── load_sample_data.py          # Seeds asset metadata into PostgreSQL
-│   ├── validate_datasets.py         # Ensures CSV integrity before simulation
-│   └── smoke_test.sh                # End-to-end telemetry flow verification
-└── Makefile                         # Common developer tasks
+</div>
+
+## Why
+
+Rooftop solar and EV charging are growing fast, and small grids feel it first. Most monitoring tools tell an operator that something crossed a limit. UrjaNet is designed to also say what to do about it.
+
+## What it does
+
+- **Living energy flow.** A D3 diagram of power moving between solar, chargers, load and grid, refreshed every 5 seconds.
+- **Component heartbeats.** Every asset gets a health score from 0 to 100, based on how far its readings are past warning and critical limits.
+- **Alerts with an action.** An overheating inverter comes with "reduce load by 20% and increase ventilation", not just a red light.
+- **Predictive twin.** A trend line over the last 30 minutes estimates when a battery will run low.
+- **Room for AI control.** An API endpoint accepts recommendations from a reinforcement-learning agent and shows them to the operator.
+
+## How it works
+
+```mermaid
+flowchart LR
+    Sim["Simulator<br/>5 assets"] -- "MQTT" --> Broker["Mosquitto"] --> Ing["Ingestion"]
+    Ing --> Influx[("InfluxDB<br/>telemetry")]
+    Influx --> Diag["Diagnostics<br/>health, alerts"]
+    Diag --> PG[("PostgreSQL<br/>assets, alerts")]
+    Influx --> API["FastAPI"]
+    PG --> API --> UI["React dashboard"]
+    RL["RL agent<br/>(experimental)"] -. "recommendation" .-> API
 ```
 
-## Docker Compose Orchestration
-```yaml
-version: "3.9"
+The simulator replays solar, battery and EV charging profiles with a little noise, so the whole system can be shown without any hardware.
 
-services:
-	mosquitto:
-		image: eclipse-mosquitto:2.0
-		container_name: urjanet-mosquitto
-		volumes:
-			- ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
-			- mosquitto-data:/mosquitto/data
-		ports:
-			- "1883:1883"
-			- "9001:9001"
-		restart: unless-stopped
+## Run it
 
-	influxdb:
-		image: influxdb:2.7
-		container_name: urjanet-influxdb
-		env_file:
-			- ./infra/env/influxdb.env
-		volumes:
-			- influxdb-data:/var/lib/influxdb2
-			- ./infra/init/influxdb-init.sh:/docker-entrypoint-initdb.d/init.sh
-		ports:
-			- "8086:8086"
-		restart: unless-stopped
+You need Docker and Python 3.11.
 
-	postgres:
-		image: postgres:15-alpine
-		container_name: urjanet-postgres
-		env_file:
-			- ./infra/env/postgres.env
-		volumes:
-			- postgres-data:/var/lib/postgresql/data
-			- ./infra/init/postgres-init.sql:/docker-entrypoint-initdb.d/init.sql
-		ports:
-			- "5432:5432"
-		restart: unless-stopped
+```bash
+docker compose up --build      # broker, databases, services, dashboard
 
-	ingestion:
-		build: ./services/ingestion
-		container_name: urjanet-ingestion
-		env_file:
-			- ./infra/env/api.env
-		depends_on:
-			- mosquitto
-			- influxdb
-		restart: on-failure
-
-	diagnostics:
-		build: ./services/diagnostics
-		container_name: urjanet-diagnostics
-		env_file:
-			- ./infra/env/api.env
-		depends_on:
-			- influxdb
-			- postgres
-		restart: on-failure
-
-	api:
-		build: ./services/api
-		container_name: urjanet-api
-		env_file:
-			- ./infra/env/api.env
-		ports:
-			- "8000:8000"
-		depends_on:
-			- ingestion
-			- diagnostics
-			- influxdb
-			- postgres
-		restart: on-failure
-
-	frontend:
-		build: ./frontend
-		container_name: urjanet-frontend
-		environment:
-			- VITE_API_BASE_URL=http://localhost:8000
-		ports:
-			- "5173:5173"
-		depends_on:
-			- api
-		restart: on-failure
-
-volumes:
-	mosquitto-data:
-	influxdb-data:
-	postgres-data:
+# in a second terminal
+make install-simulator
+make run-simulator
 ```
 
-## FastAPI Endpoint Contract
-| Method | Path | Description | Response Model |
-|--------|------|-------------|----------------|
-| `GET`  | `/api/assets` | List assets with metadata and latest health index. | `AssetListResponse` |
-| `GET`  | `/api/assets/{asset_id}/realtime` | Fetch the latest telemetry snapshot across key metrics. | `TelemetrySnapshot` |
-| `GET`  | `/api/assets/{asset_id}/history` | Query historical metrics with optional `start`, `end`, and `interval` parameters. | `TelemetrySeries` |
-| `GET`  | `/api/energy-flow/live` | Aggregate power flows (solar → battery → loads/grid) for the Living Energy Diagram. | `EnergyFlowState` |
-| `GET`  | `/api/alerts` | Retrieve active smart alerts with priorities and recommended actions. | `AlertList` |
-| `GET`  | `/api/health/summary` | Summary of health indices across modules and data freshness. | `SystemHealth` |
-| `GET`  | `/api/digital-twin/forecasts` | Return near-term projections (battery charge horizon, load forecast). | `ForecastBundle` |
-| `POST` | `/api/system/recommendation` | Accept RL-generated optimal action payload; stores and surfaces to advisory panel. | `RecommendationAck` |
-| `GET`  | `/api/system/recommendation` | Fetch the most recent recommendation for the advisory panel. | `Recommendation` |
+Dashboard: <http://localhost:5173> · API docs: <http://localhost:8000/docs>
 
-**Security & Observability Notes**
-- All endpoints guarded by JWT-based auth (with future integration to IAM).
-- Rate limiting applied to write operations (`/recommendation`).
-- Automatic OpenAPI docs served at `/docs` and `/redoc`.
+The credentials in `infra/env/` are for local development only.
 
-## Database Schemas
-### InfluxDB (Time-Series Telemetry)
-- **Bucket:** `urjanet_telemetry`
-- **Measurement:** `asset_metrics`
-- **Tags:**
-	- `asset_id` (e.g., `solar_panel_01`)
-	- `asset_type` (`solar`, `battery`, `ev_charger`)
-	- `metric_name` (`voltage`, `current`, `power_kw`, `temperature`, `state_of_charge`)
-- **Fields:**
-	- `value` (float)
-	- `quality_score` (float, 0–1 representing confidence)
-	- `anomaly_score` (float, optional output from diagnostics)
-- **Retention Policy:** 30 days hot storage with continuous query into down-sampled bucket (`asset_metrics_15m`).
+## Project status
 
-### PostgreSQL (Metadata & Recommendations)
-- **Table:** `assets`
-	- `asset_id` (PK, text)
-	- `asset_type` (text)
-	- `name` (text)
-	- `location` (geography / text)
-	- `rated_power_kw` (numeric)
-	- `commissioned_at` (timestamp)
-- **Table:** `asset_thresholds`
-	- `id` (PK, serial)
-	- `asset_id` (FK → assets.asset_id)
-	- `metric_name` (text)
-	- `warn_min`/`warn_max` (numeric)
-	- `crit_min`/`crit_max` (numeric)
-- **Table:** `asset_health`
-	- `asset_id` (PK/FK)
-	- `health_score` (numeric)
-	- `updated_at` (timestamp)
-- **Table:** `alerts`
-	- `id` (PK, uuid)
-	- `asset_id` (FK)
-	- `metric_name` (text)
-	- `severity` (enum: info, warning, critical)
-	- `message` (text)
-	- `resolver_action` (jsonb)
-	- `raised_at` (timestamp)
-	- `resolved_at` (timestamp, nullable)
-- **Table:** `recommendations`
-	- `id` (PK, uuid)
-	- `source` (text, default `rl_service`)
-	- `asset_scope` (jsonb)
-	- `action` (jsonb)
-	- `confidence` (numeric)
-	- `received_at` (timestamp)
+This is a hackathon prototype. Every module is written, but `main` does not run end to end yet. Open items:
 
+- [ ] **Dashboard build:** move `frontend/public/index.html` to `frontend/index.html` and add `@types/d3`
+- [ ] **Telemetry:** set `MQTT_TOPIC=urjanet/telemetry/#` in `infra/env/api.env`, so ingestion receives every asset
+- [ ] **InfluxDB reads:** handle a single DataFrame result in `services/diagnostics/engine.py` and `services/api/services/influx_service.py`
+- [ ] **Saving alerts:** use `CAST(:resolver_action AS jsonb)` in `services/diagnostics/engine.py`
+- [ ] **Auth:** replace the shared-secret check with real JWT validation
+
+## API
+
+| Method | Path | Returns |
+|---|---|---|
+| GET | `/api/assets` | Assets with their latest health score |
+| GET | `/api/assets/{id}/realtime` | Latest readings |
+| GET | `/api/assets/{id}/history` | Readings over time |
+| GET | `/api/energy-flow/live` | Nodes and edges for the flow diagram |
+| GET | `/api/alerts` | Active alerts with suggested actions |
+| GET | `/api/digital-twin/forecasts` | Battery time-to-empty |
+| GET | `/api/system/health` | Overall system health |
+| GET, POST | `/api/system/recommendation` | Read or submit an AI recommendation |
+
+Every `/api` route needs a bearer token.
+
+## Reinforcement learning
+
+Two branches explore an agent that decides when to charge, discharge or buy from the grid. They are experiments and are not wired into `main` yet.
+
+- [`RL_PPO`](../../tree/RL_PPO): PPO agent with battery ageing, EV arrivals and Indian tariffs
+- [`with-rl-model`](../../tree/with-rl-model): PPO and SAC experiments on hourly Indian grid data
+
+## Repository
+
+| Path | What is inside |
+|---|---|
+| `simulator/` | Virtual solar panels, battery and EV chargers |
+| `services/ingestion/` | MQTT to InfluxDB |
+| `services/diagnostics/` | Health scores, alerts and forecasts |
+| `services/api/` | FastAPI backend |
+| `frontend/` | React and D3 dashboard |
+| `infra/` | Broker, database and Grafana config |
+
+**Read more:** [Architecture](docs/architecture.md) · [API contracts](docs/api-contracts.md) · [Datasets](docs/datasets.md) · [Operations](docs/ops-playbook.md)
+
+## Team
+
+Nikunj Bhatt, Yash Oza and Abhi Raval.
