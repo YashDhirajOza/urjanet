@@ -4,6 +4,8 @@ It is 6 p.m. in May. The sun is going down, everybody is plugging in their car, 
 
 Most dashboards show you the 24%. **UrjaNet** is designed to answer the question. It is an energy management system for Indian microgrids with solar, batteries and EV chargers.
 
+Built for the **VidyutAI Hackathon 2025** at **IIT Gandhinagar**, 4 and 5 October 2025.
+
 <div align="center">
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
