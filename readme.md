@@ -1,10 +1,10 @@
+<p align="center"><img src="docs/banner.svg" alt="UrjaNet: see where the power flows" width="100%"></p>
+
+It is 6 p.m. in May. The sun is going down, everybody is plugging in their car, and the battery is at 24%. Will it last until morning?
+
+Most dashboards show you the 24%. **UrjaNet** is designed to answer the question. It is an energy management system for Indian microgrids with solar, batteries and EV chargers.
+
 <div align="center">
-
-# UrjaNet
-
-**See where the power flows, spot what is about to fail, and know what to do next.**
-
-An energy management system for Indian microgrids with solar, batteries and EV chargers.
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
