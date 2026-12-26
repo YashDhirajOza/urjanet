@@ -105,15 +105,17 @@ class DiagnosticsEngine:
           |> aggregateWindow(every: 1m, fn: mean, createEmpty: false)
           |> pivot(rowKey: ["_time"], columnKey: ["_field"], valueColumn: "_value")
         """
-        df_list = query_api.query_data_frame(org=INFLUX_SETTINGS.org, query=query)
-        if not df_list:
+        tables = query_api.query_data_frame(org=INFLUX_SETTINGS.org, query=query)
+        # query_data_frame gives one DataFrame for one table and a list for several.
+        frames = [tables] if isinstance(tables, pd.DataFrame) else list(tables or [])
+        frames = [f for f in frames if f is not None and not f.empty]
+        if not frames:
             return None
-        df = df_list[0]
-        if df.empty:
-            return None
+        df = pd.concat(frames, ignore_index=True)
+        df = df.drop(columns=[c for c in ["result", "table"] if c in df.columns])
         df = df.set_index("_time")
         df.index = pd.to_datetime(df.index)
-        return df
+        return df.sort_index()
 
     @staticmethod
     def _calculate_health_score(data: pd.DataFrame, thresholds: Dict[str, AssetThreshold]) -> float:
@@ -189,7 +191,12 @@ class DiagnosticsEngine:
             conn.execute(
                 text(
                     "INSERT INTO alerts (id, asset_id, metric_name, severity, message, resolver_action, raised_at) "
-                    "VALUES (:id, :asset_id, :metric_name, :severity, :message, :resolver_action::jsonb, NOW())"
+                    "SELECT :id, :asset_id, :metric_name, CAST(:severity AS alert_severity), :message, "
+                    "CAST(:resolver_action AS jsonb), NOW() "
+                    # One open alert per asset and metric, instead of a new row every cycle.
+                    "WHERE NOT EXISTS ("
+                    "  SELECT 1 FROM alerts WHERE asset_id = :asset_id AND metric_name = :metric_name "
+                    "  AND resolved_at IS NULL)"
                 ),
                 alert,
             )

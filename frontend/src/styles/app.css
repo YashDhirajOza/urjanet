@@ -142,3 +142,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+.recorded-banner {
+  margin: 0.4rem auto 0;
+  max-width: 40rem;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid #f0a640;
+  border-radius: 6px;
+  color: #f0a640;
+  font-size: 0.85rem;
+}

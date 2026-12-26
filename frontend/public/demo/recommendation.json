@@ -1,0 +1,14 @@
+{
+"id": "b0a033db-e7e2-48ce-be18-48be38a753d1",
+"source": "rl_ppo_agent",
+"asset_scope": {
+"asset_id": "battery_bank_01"
+},
+"action": {
+"mode": "charge_from_solar",
+"target_soc": 0.9,
+"defer_ev_charging_minutes": 20
+},
+"confidence": 0.78,
+"received_at": "2026-12-26T18:50:36.887486+00:00"
+}

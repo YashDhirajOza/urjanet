@@ -7,6 +7,7 @@ from typing import Generator
 from fastapi import Depends, HTTPException, Security
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from influxdb_client import InfluxDBClient
+from jose import JWTError, jwt
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
@@ -48,8 +49,13 @@ def get_current_subject(
 ) -> dict:
     if credentials is None:
         raise HTTPException(status_code=401, detail="Missing authorization token")
-    token = credentials.credentials
-    expected = os.getenv("JWT_SECRET", "development-secret")
-    if token != expected:
-        raise HTTPException(status_code=403, detail="Invalid token")
-    return {"sub": "demo-user"}
+    try:
+        claims = jwt.decode(
+            credentials.credentials,
+            os.getenv("JWT_SECRET", "development-secret"),
+            algorithms=[os.getenv("JWT_ALGORITHM", "HS256")],
+            options={"require_exp": True, "require_sub": True},
+        )
+    except JWTError as exc:
+        raise HTTPException(status_code=401, detail=f"Invalid token: {exc}") from exc
+    return claims

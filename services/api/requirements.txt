@@ -4,5 +4,7 @@ pydantic==1.10.17
 SQLAlchemy==2.0.30
 psycopg2-binary==2.9.9
 influxdb-client==1.41.0
+pandas==2.2.1
+numpy==1.26.4
 python-jose==3.3.0
 cachetools==5.3.3

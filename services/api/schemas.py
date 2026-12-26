@@ -110,3 +110,14 @@ class Recommendation(BaseModel):
 class RecommendationAck(BaseModel):
     status: str = "accepted"
     recommendation_id: str
+
+
+class LoginRequest(BaseModel):
+    username: str
+    password: str
+
+
+class TokenResponse(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+    expires_in: int

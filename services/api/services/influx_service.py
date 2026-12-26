@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
 import os
@@ -11,6 +11,17 @@ from dependencies import get_influx_client
 
 INFLUX_BUCKET = os.getenv("INFLUXDB_BUCKET", "urjanet_telemetry")
 ORGANISATION = os.getenv("INFLUXDB_ORG", "urjanet")
+
+
+def _safe_float(value, default: float = 0.0) -> float:
+    return default if value is None or pd.isna(value) else float(value)
+
+
+def _rfc3339(value: datetime) -> str:
+    """Flux needs a UTC timestamp that ends in Z."""
+    if value.tzinfo:
+        value = value.astimezone(timezone.utc).replace(tzinfo=None)
+    return value.isoformat(timespec="seconds") + "Z"
 
 
 def _query_pivot(asset_filter: str, start: str, stop: str | None = None) -> Optional[pd.DataFrame]:
@@ -26,18 +37,27 @@ def _query_pivot(asset_filter: str, start: str, stop: str | None = None) -> Opti
     return _query_data_frame(flux)
 
 
+def _concat_tables(tables) -> Optional[pd.DataFrame]:
+    """query_data_frame gives one DataFrame for one table and a list for several."""
+    if tables is None:
+        return None
+    frames = [tables] if isinstance(tables, pd.DataFrame) else list(tables)
+    frames = [f for f in frames if f is not None and not f.empty]
+    if not frames:
+        return None
+    return pd.concat(frames, ignore_index=True)
+
+
 def _query_data_frame(flux: str) -> Optional[pd.DataFrame]:
     client = get_influx_client()
     tables = client.query_api().query_data_frame(org=ORGANISATION, query=flux)
-    if not tables:
-        return None
-    frame = tables[0]
-    if frame.empty:
+    frame = _concat_tables(tables)
+    if frame is None:
         return None
     frame = frame.drop(columns=[col for col in ["result", "table"] if col in frame.columns])
     frame = frame.set_index("_time")
     frame.index = pd.to_datetime(frame.index)
-    return frame
+    return frame.sort_index()
 
 
 def fetch_latest_metrics(asset_id: str) -> Optional[Dict[str, float]]:
@@ -53,11 +73,10 @@ def fetch_latest_metrics(asset_id: str) -> Optional[Dict[str, float]]:
 
 
 def fetch_timeseries(asset_id: str, start: datetime, end: datetime | None = None) -> List[Dict[str, object]]:
-    stop = f"{end.isoformat()}" if end else None
     frame = _query_pivot(
         asset_filter=f'r["asset_id"] == "{asset_id}"',
-        start=f"{start.isoformat()}",
-        stop=stop,
+        start=_rfc3339(start),
+        stop=_rfc3339(end) if end else None,
     )
     if frame is None:
         return []
@@ -78,7 +97,7 @@ def build_energy_flow_snapshot() -> Dict[str, object]:
     now = datetime.utcnow()
     frame = _query_pivot(
         asset_filter="true",
-        start=f"{(now - timedelta(minutes=5)).isoformat()}Z",
+        start=_rfc3339(now - timedelta(minutes=5)),
     )
     nodes: List[Dict[str, object]] = []
     edges: List[Dict[str, object]] = []
@@ -87,16 +106,23 @@ def build_energy_flow_snapshot() -> Dict[str, object]:
             grouped = frame.groupby(frame["asset_id"])
             for asset_id, data in grouped:
                 latest = data.iloc[-1]
-                power = float(latest.get("power_kw", 0.0))
+                # A battery row has no power_kw, so the pivoted column holds NaN, which is not valid JSON.
+                power = _safe_float(latest.get("power_kw"))
                 nodes.append({
                     "node_id": asset_id,
                     "label": asset_id.replace("_", " ").title(),
                     "power_kw": power,
                 })
-                if power >= 0:
+                if power > 0:
                     edges.append({
                         "source": asset_id,
-                        "target": "load" if latest.get("power_kw", 0) >= 0 else "grid",
+                        "target": "load",
+                        "power_kw": abs(power),
+                    })
+                elif power < 0:
+                    edges.append({
+                        "source": "grid",
+                        "target": asset_id,
                         "power_kw": abs(power),
                     })
 

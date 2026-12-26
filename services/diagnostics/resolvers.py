@@ -27,8 +27,9 @@ def ev_charger_overload_resolver(metric_value: float) -> Dict[str, Any]:
     }
 
 
+# The keys are the metric names the simulator publishes.
 RESOLVER_REGISTRY = {
-    "inverter_temperature": inverter_overheat_resolver,
+    "temperature": inverter_overheat_resolver,
     "state_of_charge": battery_soc_low_resolver,
-    "charger_current": ev_charger_overload_resolver,
+    "current": ev_charger_overload_resolver,
 }

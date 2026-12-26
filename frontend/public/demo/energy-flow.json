@@ -1,0 +1,1242 @@
+[
+{
+"generated_at": "2026-12-26T18:51:05.787393",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 0.005446653939960631
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 7.001880682150168
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 0.49573517615451085
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 0.5034540245383778
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 0.005446653939960631
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 7.001880682150168
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 0.49573517615451085
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 0.5034540245383778
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:05.787393",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 0.005446653939960631
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 7.001880682150168
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 0.49573517615451085
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 0.5034540245383778
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 0.005446653939960631
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 7.001880682150168
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 0.49573517615451085
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 0.5034540245383778
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:11.854107",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 5.996809459129573
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.9951338942748125
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 1.7959726612368723
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 1.800486729326486
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 5.996809459129573
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.9951338942748125
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 1.7959726612368723
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 1.800486729326486
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:11.854107",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 5.996809459129573
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.9951338942748125
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 1.7959726612368723
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 1.800486729326486
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 5.996809459129573
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.9951338942748125
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 1.7959726612368723
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 1.800486729326486
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:17.904735",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 7.196228214946
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.496358549801319
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.501391306966756
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 2.5017087148581303
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 7.196228214946
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.496358549801319
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.501391306966756
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 2.5017087148581303
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:17.904735",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 7.196228214946
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.496358549801319
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.501391306966756
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 2.5017087148581303
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 7.196228214946
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.496358549801319
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.501391306966756
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 2.5017087148581303
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:23.963064",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 5.008661753158164
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 6.990661429074173
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 3.491891781595851
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 2.9954807151787595
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 5.008661753158164
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 6.990661429074173
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 3.491891781595851
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 2.9954807151787595
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:23.963064",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 5.008661753158164
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 6.990661429074173
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 3.491891781595851
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 2.9954807151787595
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 5.008661753158164
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 6.990661429074173
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 3.491891781595851
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 2.9954807151787595
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:30.007741",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 4.5098415216423575
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 6.506517819102376
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 0.4953580332382971
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": -0.007514701535766761
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 4.5098415216423575
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 6.506517819102376
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 0.4953580332382971
+},
+{
+"source": "grid",
+"target": "solar_panel_02",
+"power_kw": 0.007514701535766761
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:30.007741",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 4.5098415216423575
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 6.506517819102376
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 0.4953580332382971
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": -0.007514701535766761
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 4.5098415216423575
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 6.506517819102376
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 0.4953580332382971
+},
+{
+"source": "grid",
+"target": "solar_panel_02",
+"power_kw": 0.007514701535766761
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:36.064704",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 6.991444910698266
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.497325932601078
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.495322817738781
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 0.49408809014342575
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 6.991444910698266
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.497325932601078
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.495322817738781
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 0.49408809014342575
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:36.064704",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 6.991444910698266
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.497325932601078
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.495322817738781
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 0.49408809014342575
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 6.991444910698266
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.497325932601078
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.495322817738781
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 0.49408809014342575
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:42.119333",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 6.496171517584879
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 5.997333304817821
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.9969187176816137
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 0.9942384394449159
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 6.496171517584879
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 5.997333304817821
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.9969187176816137
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 0.9942384394449159
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:42.119333",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 6.496171517584879
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 5.997333304817821
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.9969187176816137
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 0.9942384394449159
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 6.496171517584879
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 5.997333304817821
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.9969187176816137
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 0.9942384394449159
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:48.176917",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 0.004938046734352173
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 7.198896902181892
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": -0.0037110156485140842
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 2.992655594365499
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 0.004938046734352173
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 7.198896902181892
+},
+{
+"source": "grid",
+"target": "solar_panel_01",
+"power_kw": 0.0037110156485140842
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 2.992655594365499
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:48.176917",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 0.004938046734352173
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 7.198896902181892
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": -0.0037110156485140842
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 2.992655594365499
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 0.004938046734352173
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 7.198896902181892
+},
+{
+"source": "grid",
+"target": "solar_panel_01",
+"power_kw": 0.0037110156485140842
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 2.992655594365499
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:54.233280",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 4.498736158519071
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": -0.0015881028213909302
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 0.9920341053494967
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 3.5099170826591863
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 4.498736158519071
+},
+{
+"source": "grid",
+"target": "ev_charger_02",
+"power_kw": 0.0015881028213909302
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 0.9920341053494967
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 3.5099170826591863
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:51:54.233280",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 4.498736158519071
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": -0.0015881028213909302
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 0.9920341053494967
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": 3.5099170826591863
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 4.498736158519071
+},
+{
+"source": "grid",
+"target": "ev_charger_02",
+"power_kw": 0.0015881028213909302
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 0.9920341053494967
+},
+{
+"source": "solar_panel_02",
+"target": "load",
+"power_kw": 3.5099170826591863
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:52:00.301055",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 7.202580353891081
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.5084921887929905
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.496389005548131
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": -0.003923853214914999
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 7.202580353891081
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.5084921887929905
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.496389005548131
+},
+{
+"source": "grid",
+"target": "solar_panel_02",
+"power_kw": 0.003923853214914999
+}
+]
+},
+{
+"generated_at": "2026-12-26T18:52:00.301055",
+"nodes": [
+{
+"node_id": "battery_bank_01",
+"label": "Battery Bank 01",
+"power_kw": 0.0
+},
+{
+"node_id": "ev_charger_01",
+"label": "Ev Charger 01",
+"power_kw": 7.202580353891081
+},
+{
+"node_id": "ev_charger_02",
+"label": "Ev Charger 02",
+"power_kw": 4.5084921887929905
+},
+{
+"node_id": "solar_panel_01",
+"label": "Solar Panel 01",
+"power_kw": 2.496389005548131
+},
+{
+"node_id": "solar_panel_02",
+"label": "Solar Panel 02",
+"power_kw": -0.003923853214914999
+},
+{
+"node_id": "grid",
+"label": "Grid",
+"power_kw": 0.0
+},
+{
+"node_id": "load",
+"label": "Load",
+"power_kw": 0.0
+}
+],
+"edges": [
+{
+"source": "ev_charger_01",
+"target": "load",
+"power_kw": 7.202580353891081
+},
+{
+"source": "ev_charger_02",
+"target": "load",
+"power_kw": 4.5084921887929905
+},
+{
+"source": "solar_panel_01",
+"target": "load",
+"power_kw": 2.496389005548131
+},
+{
+"source": "grid",
+"target": "solar_panel_02",
+"power_kw": 0.003923853214914999
+}
+]
+}
+]

@@ -3,6 +3,7 @@ import EnergyFlowDiagram from './components/EnergyFlowDiagram';
 import AssetHeartbeat from './components/AssetHeartbeat';
 import AlertsPanel from './components/AlertsPanel';
 import AdvisoryPanel from './components/AdvisoryPanel';
+import { RECORDED } from './services/apiClient';
 import './styles/app.css';
 
 const App: React.FC = () => {
@@ -10,6 +11,12 @@ const App: React.FC = () => {
     <div className="app-container">
       <header className="app-header">
         <h1>UrjaNet Living Energy Flow</h1>
+        {RECORDED && (
+          <p className="recorded-banner">
+            A recording of one minute of the simulator, for this public page. Run the stack with
+            Docker to see your own data.
+          </p>
+        )}
       </header>
       <main className="app-main">
         <section className="energy-flow">

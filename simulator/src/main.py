@@ -31,10 +31,11 @@ class AssetSimulator:
 
     def start(self) -> None:
         if self.client is None:
-            self.client = create_mqtt_client()
+            self.client = create_mqtt_client(self.profile.asset_id)
 
     def stop(self) -> None:
         if self.client:
+            self.client.loop_stop()
             self.client.disconnect()
             self.client = None
 

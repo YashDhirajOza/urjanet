@@ -31,8 +31,11 @@ def publish_message(client: mqtt.Client, topic: str, payload: Dict[str, Any]) ->
         raise RuntimeError(f"Failed to publish to {topic}: {mqtt.error_string(result.rc)}")
 
 
-def create_mqtt_client() -> mqtt.Client:
+def create_mqtt_client(client_suffix: str = "") -> mqtt.Client:
+    # Every asset needs its own client id, or the broker drops the client that connected before.
     client_id = os.getenv("SIMULATOR_CLIENT_ID", "urjanet-simulator")
+    if client_suffix:
+        client_id = f"{client_id}-{client_suffix}"
     broker_host = os.getenv("MQTT_BROKER_HOST", "localhost")
     broker_port = int(os.getenv("MQTT_BROKER_PORT", "1883"))
     username = os.getenv("MQTT_USERNAME")
@@ -43,4 +46,6 @@ def create_mqtt_client() -> mqtt.Client:
         client.username_pw_set(username, password)
 
     client.connect(broker_host, broker_port)
+    # qos=1 waits for the broker to acknowledge, which only arrives while the loop runs.
+    client.loop_start()
     return client

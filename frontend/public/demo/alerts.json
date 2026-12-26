@@ -1,0 +1,87 @@
+[
+{
+"alerts": [
+{
+"id": "fca9265c-222f-4fbf-a0c3-1b8b6fdcb30d",
+"asset_id": "solar_panel_01",
+"metric_name": "temperature",
+"severity": "warning",
+"message": "temperature reading 32.07 breaching warning threshold.",
+"resolver_action": {
+"action": "Reduce inverter load by 20% and increase ventilation.",
+"priority": "high",
+"metric_value": 32.06775343548582
+},
+"raised_at": "2026-12-26T18:48:12.286250+00:00"
+}
+]
+},
+{
+"alerts": [
+{
+"id": "fca9265c-222f-4fbf-a0c3-1b8b6fdcb30d",
+"asset_id": "solar_panel_01",
+"metric_name": "temperature",
+"severity": "warning",
+"message": "temperature reading 32.07 breaching warning threshold.",
+"resolver_action": {
+"action": "Reduce inverter load by 20% and increase ventilation.",
+"priority": "high",
+"metric_value": 32.06775343548582
+},
+"raised_at": "2026-12-26T18:48:12.286250+00:00"
+}
+]
+},
+{
+"alerts": [
+{
+"id": "fca9265c-222f-4fbf-a0c3-1b8b6fdcb30d",
+"asset_id": "solar_panel_01",
+"metric_name": "temperature",
+"severity": "warning",
+"message": "temperature reading 32.07 breaching warning threshold.",
+"resolver_action": {
+"action": "Reduce inverter load by 20% and increase ventilation.",
+"priority": "high",
+"metric_value": 32.06775343548582
+},
+"raised_at": "2026-12-26T18:48:12.286250+00:00"
+}
+]
+},
+{
+"alerts": [
+{
+"id": "fca9265c-222f-4fbf-a0c3-1b8b6fdcb30d",
+"asset_id": "solar_panel_01",
+"metric_name": "temperature",
+"severity": "warning",
+"message": "temperature reading 32.07 breaching warning threshold.",
+"resolver_action": {
+"action": "Reduce inverter load by 20% and increase ventilation.",
+"priority": "high",
+"metric_value": 32.06775343548582
+},
+"raised_at": "2026-12-26T18:48:12.286250+00:00"
+}
+]
+},
+{
+"alerts": [
+{
+"id": "fca9265c-222f-4fbf-a0c3-1b8b6fdcb30d",
+"asset_id": "solar_panel_01",
+"metric_name": "temperature",
+"severity": "warning",
+"message": "temperature reading 32.07 breaching warning threshold.",
+"resolver_action": {
+"action": "Reduce inverter load by 20% and increase ventilation.",
+"priority": "high",
+"metric_value": 32.06775343548582
+},
+"raised_at": "2026-12-26T18:48:12.286250+00:00"
+}
+]
+}
+]

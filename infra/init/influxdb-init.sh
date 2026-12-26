@@ -1,11 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-influx bucket create \
-  --name "$DOCKER_INFLUXDB_INIT_BUCKET" \
-  --org "$DOCKER_INFLUXDB_INIT_ORG" \
-  --retention 720h || true
-
+# The setup step already made the telemetry bucket. This one keeps the 15 minute averages.
 influx bucket create \
   --name "${DOCKER_INFLUXDB_INIT_BUCKET}_15m" \
   --org "$DOCKER_INFLUXDB_INIT_ORG" \
@@ -13,7 +9,7 @@ influx bucket create \
 
 influx task create \
   --org "$DOCKER_INFLUXDB_INIT_ORG" \
-  --flux 'option task = {name: "downsample_asset_metrics", every: 15m}
+  'option task = {name: "downsample_asset_metrics", every: 15m}
 from(bucket: "'"$DOCKER_INFLUXDB_INIT_BUCKET"'")
   |> range(start: -task.every)
   |> filter(fn: (r) => r["_measurement"] == "asset_metrics")

@@ -1,5 +1,3 @@
-version: "3.9"
-
 services:
   mosquitto:
     image: eclipse-mosquitto:2.0
@@ -36,6 +34,16 @@ services:
       - "5432:5432"
     restart: unless-stopped
 
+  simulator:
+    build: ./simulator
+    container_name: urjanet-simulator
+    environment:
+      - MQTT_BROKER_HOST=mosquitto
+      - MQTT_BROKER_PORT=1883
+    depends_on:
+      - mosquitto
+    restart: on-failure
+
   ingestion:
     build: ./services/ingestion
     container_name: urjanet-ingestion
@@ -71,10 +79,12 @@ services:
     restart: on-failure
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      # Vite bakes this in at build time, and the browser, not the container, calls the API.
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000}
     container_name: urjanet-frontend
-    environment:
-      - VITE_API_BASE_URL=http://api:8000
     ports:
       - "5173:5173"
     depends_on:
