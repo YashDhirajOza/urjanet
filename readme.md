@@ -1,6 +1,6 @@
 # UrjaNet: energy management system for Indian microgrids
 
-<p align="center"><img src="docs/banner.svg" alt="UrjaNet: see where the power flows" width="100%"></p>
+<p align="center"><img src="docs/demo.webp" alt="The UrjaNet dashboard: energy flowing between solar, battery, chargers and load, with a health score for each machine" width="100%"></p>
 
 It is 6 p.m. in May. The sun is going down, everybody is plugging in their car, and the battery is at 24%. Will it last until morning?
 
